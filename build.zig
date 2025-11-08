@@ -47,7 +47,7 @@ pub fn build(b: *std.Build) void {
     run_step.dependOn(&run_cmd.step);
 
     const clean_step = b.step("clean", "Clean build artifacts");
-    const clean_cmd = b.addSystemCommand(&.{ "sh", "-c", "rm -rf build zig-out zig-cache .qmake.stash Makefile sioyek sioyek.app *.o moc_* qrc_* ui_*" });
+    const clean_cmd = b.addSystemCommand(&.{ "sh", "-c", "rm -rf build zig-out .qmake.stash Makefile sioyek sioyek.app *.o moc_* qrc_* ui_*" });
     clean_step.dependOn(&clean_cmd.step);
 }
 
