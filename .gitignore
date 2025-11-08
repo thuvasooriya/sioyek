@@ -370,3 +370,8 @@ tutorial/*.pdf
 tutorial/*.synctex.gz
 tutorial/*.bbl
 tutorial/*.blg
+
+# zig build cache
+.zig-cache/
+zig-out/
+zig-cache/
