@@ -80,7 +80,10 @@ fn buildMac(b: *std.Build, build_step: *std.Build.Step, portable: bool, make_par
     });
     install_resources.step.dependOn(&copy_app.step);
 
-    build_step.dependOn(&install_resources.step);
+    const macdeployqt_step = b.addSystemCommand(&.{ "macdeployqt", "build/sioyek.app" });
+    macdeployqt_step.step.dependOn(&install_resources.step);
+
+    build_step.dependOn(&macdeployqt_step.step);
 }
 
 fn buildLinux(b: *std.Build, build_step: *std.Build.Step) void {
