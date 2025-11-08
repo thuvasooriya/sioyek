@@ -6,13 +6,24 @@ This project uses Zig 0.15.2 build system as a unified interface to build Sioyek
 
 ### All Platforms
 - Zig 0.15.2 or later
-- Qt 5 or Qt 6 development libraries
 - Git (for submodules)
 
 ### macOS
+
+**Option 1: Automatic Qt download (recommended)**
+```bash
+pip3 install aqtinstall
+```
+
+**Option 2: System Qt via Homebrew**
 ```bash
 brew install qt@5 little-cms2 pkg-config harfbuzz
 ```
+
+The build system will automatically:
+- Download Qt 5.15.2 to `.zig-cache/qt/` if `aqt` is available
+- Fallback to symlinking system Qt from homebrew if `aqt` is not found
+- Use system Qt from PATH if `-Duse_system_qt=true` is specified
 
 ### Linux
 ```bash
@@ -50,19 +61,23 @@ zig build run
 
 ### Build Options
 
-- `--portable` - Build in portable mode (default: true)
+- `-Dportable` - Build in portable mode (default: true)
 - `-Dmake_parallel=N` - Number of parallel make jobs for mupdf (default: 1)
+- `-Duse_system_qt=true` - Use system Qt from PATH instead of auto-download/cache
 
 Examples:
 ```bash
+# standard build (uses cached Qt)
+zig build
+
+# use system Qt from PATH
+zig build -Duse_system_qt=true
+
 # non-portable build
 zig build -Dportable=false
 
 # faster mupdf compilation
 zig build -Dmake_parallel=4
-
-# release build
-zig build --release=fast
 ```
 
 ### Platform-Specific Details
@@ -128,13 +143,34 @@ zig build clean
 ## Troubleshooting
 
 ### Qt not found
-Make sure Qt's qmake is in your PATH:
-```bash
-# macOS
-export PATH="/usr/local/opt/qt@5/bin:$PATH"
 
-# or for Qt6
-export PATH="/usr/local/opt/qt@6/bin:$PATH"
+The build system automatically manages Qt on macOS:
+
+**Option 1: Install aqtinstall (recommended)**
+```bash
+pip3 install aqtinstall
+zig build  # will auto-download Qt 5.15.2 to .zig-cache/qt/
+```
+
+**Option 2: Use system Qt**
+```bash
+brew install qt@5
+zig build  # will symlink homebrew Qt to .zig-cache/qt/
+```
+
+**Option 3: Manual PATH setup**
+```bash
+export PATH="/opt/homebrew/opt/qt@5/bin:$PATH"
+zig build -Duse_system_qt=true
+```
+
+### Clear Qt cache
+
+If you want to re-download Qt or switch methods:
+```bash
+rm -rf .zig-cache/qt
+zig build clean
+zig build
 ```
 
 ### MuPDF build fails
