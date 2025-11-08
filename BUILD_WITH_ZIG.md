@@ -68,7 +68,9 @@ zig build --release=fast
 ### Platform-Specific Details
 
 #### macOS
-Builds a macOS application bundle at `build/sioyek.app`.
+Builds a standalone macOS application bundle at `build/sioyek.app` (~87MB) and a distributable DMG at `build/sioyek.dmg` (~51MB).
+
+The app bundle includes all Qt frameworks and is fully portable (no Qt installation required on target machines).
 
 ```bash
 zig build
@@ -78,6 +80,12 @@ open build/sioyek.app
 Or use the run step:
 ```bash
 zig build run
+```
+
+To create a DMG for distribution:
+```bash
+zig build
+macdeployqt build/sioyek.app -dmg
 ```
 
 #### Linux
